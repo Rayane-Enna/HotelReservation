@@ -1,0 +1,33 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "HotelReservation.Data", "HotelReservation.Data\HotelReservation.Data.csproj", "{A1B2C3D4-1111-4A11-8A11-0000000000D1}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "HotelReservation.Desktop", "HotelReservation.Desktop\HotelReservation.Desktop.csproj", "{A1B2C3D4-2222-4A22-8A22-0000000000D2}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "HotelReservation.Web", "HotelReservation.Web\HotelReservation.Web.csproj", "{A1B2C3D4-3333-4A33-8A33-0000000000D3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A1B2C3D4-1111-4A11-8A11-0000000000D1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1B2C3D4-1111-4A11-8A11-0000000000D1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1B2C3D4-1111-4A11-8A11-0000000000D1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1B2C3D4-1111-4A11-8A11-0000000000D1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A1B2C3D4-2222-4A22-8A22-0000000000D2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1B2C3D4-2222-4A22-8A22-0000000000D2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1B2C3D4-2222-4A22-8A22-0000000000D2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1B2C3D4-2222-4A22-8A22-0000000000D2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A1B2C3D4-3333-4A33-8A33-0000000000D3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1B2C3D4-3333-4A33-8A33-0000000000D3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1B2C3D4-3333-4A33-8A33-0000000000D3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1B2C3D4-3333-4A33-8A33-0000000000D3}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

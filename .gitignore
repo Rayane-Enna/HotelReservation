@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+logs/
+Fichiers/
+HotelReservation.Web/wwwroot/images/chambres/*
+!HotelReservation.Web/wwwroot/images/chambres/.gitkeep

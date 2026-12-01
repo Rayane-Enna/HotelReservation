@@ -1,0 +1,7 @@
+<UserControl x:Class="HotelReservation.Desktop.Views.Tache3.PaiementsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <TextBlock Text="Paiements : Tache 3 (a faire)" FontSize="20" Margin="20" />
+    </Grid>
+</UserControl>
