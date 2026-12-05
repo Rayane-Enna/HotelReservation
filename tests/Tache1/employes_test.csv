@@ -1,0 +1,5 @@
+﻿Nom;Prenom;Email;MotDePasse;Role
+Receptionniste;Ali;ali.reception@hotel.ma;Employe123!;Employe
+Gerant;Leila;leila.gerant@hotel.ma;Admin2026!;Admin
+Stagiaire;Tarik;tarik.stage@hotel.ma;Stage123!;Directeur
+Nuit;Samir;samir.nuit@hotel.ma;court;Employe
