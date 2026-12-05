@@ -1,12 +1,14 @@
+using QRCoder;
+
 namespace HotelReservation.Data.Services;
 
 // Proprietaire : TACHE 3
-// Generation du QR code.
+// QR code du numero de reservation, sous forme d'octets PNG.
 public class QrCodeService
 {
-    // TODO Tache 3 : remplacer le corps provisoire par la vraie implementation (signature a ne pas changer).
     public byte[] GenererPng(string contenu)
     {
-        return Array.Empty<byte>();
+        if (string.IsNullOrWhiteSpace(contenu)) contenu = "RES-INCONNU";
+        return PngByteQRCodeHelper.GetQRCode(contenu, QRCodeGenerator.ECCLevel.Q, 8);
     }
 }

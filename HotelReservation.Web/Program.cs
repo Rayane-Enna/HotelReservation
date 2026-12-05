@@ -1,4 +1,5 @@
 using HotelReservation.Data.Common;
+using HotelReservation.Data.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -17,6 +18,9 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 // Chaine de connexion lue dans appsettings.json
 string cs = builder.Configuration.GetConnectionString("HotelDB");
 if (!string.IsNullOrWhiteSpace(cs)) Db.ConnectionString = cs;
+
+// Tache 3 : parametres SMTP (fichier email.json non versionne).
+EmailConfig.Charger(Path.Combine(builder.Environment.ContentRootPath, "email.json"));
 
 var app = builder.Build();
 

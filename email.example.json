@@ -1,0 +1,9 @@
+{
+  "Serveur": "sandbox.smtp.mailtrap.io",
+  "Port": 2525,
+  "Ssl": false,
+  "Utilisateur": "votre-utilisateur-mailtrap",
+  "MotDePasse": "votre-mot-de-passe-de-test",
+  "Expediteur": "hotel@exemple.ma",
+  "NomExpediteur": "Hotel"
+}

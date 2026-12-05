@@ -1,7 +1,63 @@
 <UserControl x:Class="HotelReservation.Desktop.Views.Tache3.ReservationsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Grid>
-        <TextBlock Text="Reservations : Tache 3 (a faire)" FontSize="20" Margin="20" />
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Recherche :" VerticalAlignment="Center" Margin="0,0,5,0" />
+            <TextBox x:Name="TxtRecherche" Width="180" Margin="0,0,10,0" />
+            <TextBlock Text="Statut :" VerticalAlignment="Center" Margin="0,0,5,0" />
+            <ComboBox x:Name="CboStatut" Width="120" Margin="0,0,10,0">
+                <ComboBoxItem Content="Tous" IsSelected="True" />
+                <ComboBoxItem Content="EnAttente" />
+                <ComboBoxItem Content="Confirmee" />
+                <ComboBoxItem Content="Terminee" />
+                <ComboBoxItem Content="Annulee" />
+            </ComboBox>
+            <TextBlock Text="Du :" VerticalAlignment="Center" Margin="0,0,5,0" />
+            <DatePicker x:Name="DtDu" Width="130" Margin="0,0,10,0" />
+            <TextBlock Text="Au :" VerticalAlignment="Center" Margin="0,0,5,0" />
+            <DatePicker x:Name="DtAu" Width="130" Margin="0,0,10,0" />
+            <Button x:Name="BtnFiltrer" Content="Filtrer" Width="80" Margin="0,0,10,0" Click="BtnFiltrer_Click" />
+            <Button x:Name="BtnNouvelle" Content="Nouvelle réservation" Width="150" Margin="0,0,10,0" Click="BtnNouvelle_Click" />
+            <Button x:Name="BtnExporter" Content="Exporter CSV" Width="110" Click="BtnExporter_Click" />
+        </StackPanel>
+
+        <DataGrid x:Name="GrdReservations" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True"
+                  SelectionMode="Single" Sorting="GrdReservations_Sorting"
+                  SelectionChanged="GrdReservations_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Code" Binding="{Binding CodeReservation}" Width="120" SortMemberPath="CodeReservation" />
+                <DataGridTextColumn Header="Client" Binding="{Binding ClientNomComplet}" Width="160" SortMemberPath="Client" />
+                <DataGridTextColumn Header="Chambre" Binding="{Binding ChambreNumero}" Width="80" SortMemberPath="Chambre" />
+                <DataGridTextColumn Header="Arrivée" Binding="{Binding DateArrivee, StringFormat=dd/MM/yyyy}" Width="100" SortMemberPath="DateArrivee" />
+                <DataGridTextColumn Header="Départ" Binding="{Binding DateDepart, StringFormat=dd/MM/yyyy}" Width="100" SortMemberPath="DateDepart" />
+                <DataGridTextColumn Header="Statut" Binding="{Binding Statut}" Width="100" SortMemberPath="Statut" />
+                <DataGridTextColumn Header="Prix total" Binding="{Binding PrixTotal, StringFormat=0.00}" Width="90" SortMemberPath="PrixTotal" />
+                <DataGridTextColumn Header="Reste à payer" Binding="{Binding ResteAPayer, StringFormat=0.00}" Width="110" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,8,0,8">
+            <Button x:Name="BtnPrec" Content="Précédent" Width="90" Margin="0,0,8,0" Click="BtnPrec_Click" />
+            <TextBlock x:Name="TxtPage" Text="Page 1 / 1" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <Button x:Name="BtnSuiv" Content="Suivant" Width="90" Margin="0,0,8,0" Click="BtnSuiv_Click" />
+            <TextBlock x:Name="TxtTotal" Text="0 réservation" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal">
+            <Button x:Name="BtnConfirmer" Content="Confirmer" Width="100" Margin="0,0,8,0" Click="BtnConfirmer_Click" />
+            <Button x:Name="BtnTerminer" Content="Terminer" Width="100" Margin="0,0,8,0" Click="BtnTerminer_Click" />
+            <Button x:Name="BtnAnnuler" Content="Annuler" Width="100" Margin="0,0,8,0" Click="BtnAnnuler_Click" />
+            <Button x:Name="BtnBonPdf" Content="Bon PDF" Width="100" Margin="0,0,8,0" Click="BtnBonPdf_Click" />
+            <Button x:Name="BtnEmail" Content="Renvoyer l'e-mail" Width="140" Margin="0,0,8,0" Click="BtnEmail_Click" />
+            <TextBlock x:Name="TxtMessage" Foreground="Crimson" VerticalAlignment="Center" />
+        </StackPanel>
     </Grid>
 </UserControl>
