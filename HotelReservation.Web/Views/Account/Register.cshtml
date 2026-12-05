@@ -1,0 +1,58 @@
+@model HotelReservation.Web.Models.RegisterViewModel
+@{
+    ViewData["Title"] = "Inscription";
+}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <h2 class="mb-4">Créer un compte</h2>
+
+        <form asp-action="Register" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="row">
+                <div class="col-sm-6 mb-3">
+                    <label asp-for="Nom" class="form-label"></label>
+                    <input asp-for="Nom" class="form-control" />
+                    <span asp-validation-for="Nom" class="text-danger"></span>
+                </div>
+                <div class="col-sm-6 mb-3">
+                    <label asp-for="Prenom" class="form-label"></label>
+                    <input asp-for="Prenom" class="form-control" />
+                    <span asp-validation-for="Prenom" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Telephone" class="form-label"></label>
+                <input asp-for="Telephone" class="form-control" />
+                <span asp-validation-for="Telephone" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="MotDePasse" class="form-label"></label>
+                <input asp-for="MotDePasse" class="form-control" />
+                <div class="form-text">8 caractères minimum.</div>
+                <span asp-validation-for="MotDePasse" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ConfirmationMotDePasse" class="form-label"></label>
+                <input asp-for="ConfirmationMotDePasse" class="form-control" />
+                <span asp-validation-for="ConfirmationMotDePasse" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Créer mon compte</button>
+        </form>
+
+        <p class="mt-3">
+            Déjà un compte ?
+            <a asp-action="Login">Se connecter</a>
+        </p>
+    </div>
+</div>

@@ -1,7 +1,68 @@
 <UserControl x:Class="HotelReservation.Desktop.Views.Tache1.ClientsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Grid>
-        <TextBlock Text="Clients : Tache 1 (a faire)" FontSize="20" Margin="20" />
+    <Grid Margin="5">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="6" />
+            <ColumnDefinition Width="*" MinWidth="270" />
+        </Grid.ColumnDefinitions>
+
+        <!-- ===== Liste des clients ===== -->
+        <DockPanel Grid.Column="0">
+            <TextBlock DockPanel.Dock="Top" Text="Gestion des clients" FontSize="20" FontWeight="Bold" Margin="0,0,0,10" />
+
+            <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                <TextBox x:Name="TxtRecherche" Width="200" Margin="0,0,6,4" Padding="3"
+                         KeyDown="TxtRecherche_KeyDown" ToolTip="Nom, prénom, e-mail ou téléphone" />
+                <Button Content="Rechercher" Padding="10,3" Margin="0,0,20,4" Click="BtnRechercher_Click" />
+                <Button Content="Ajouter" Padding="10,3" Margin="0,0,6,4" Click="BtnAjouter_Click" />
+                <Button Content="Modifier" Padding="10,3" Margin="0,0,6,4" Click="BtnModifier_Click" />
+                <Button x:Name="BtnSupprimer" Content="Supprimer" Padding="10,3" Margin="0,0,6,4" Click="BtnSupprimer_Click" />
+                <Button x:Name="BtnImporter" Content="Importer CSV" Padding="10,3" Margin="0,0,6,4" Click="BtnImporter_Click" />
+                <Button Content="Exporter CSV" Padding="10,3" Margin="0,0,6,4" Click="BtnExporter_Click" />
+            </WrapPanel>
+
+            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+                <Button x:Name="BtnPrecedent" Content="◀ Précédent" Padding="10,3" Click="BtnPrecedent_Click" />
+                <TextBlock x:Name="TxtPage" Margin="15,0" VerticalAlignment="Center" />
+                <Button x:Name="BtnSuivant" Content="Suivant ▶" Padding="10,3" Click="BtnSuivant_Click" />
+            </StackPanel>
+
+            <DataGrid x:Name="DgClients" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+                      CanUserAddRows="False" Sorting="DgClients_Sorting"
+                      SelectionChanged="DgClients_SelectionChanged" MouseDoubleClick="DgClients_MouseDoubleClick">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Nom" Binding="{Binding Nom}" Width="*" />
+                    <DataGridTextColumn Header="Prénom" Binding="{Binding Prenom}" Width="*" />
+                    <DataGridTextColumn Header="E-mail" Binding="{Binding Email}" Width="2*" />
+                    <DataGridTextColumn Header="Téléphone" Binding="{Binding Telephone}" Width="110" CanUserSort="False" />
+                    <DataGridTextColumn Header="Ville" Binding="{Binding Ville}" Width="100" />
+                    <DataGridTextColumn Header="Créé le" Binding="{Binding DateCreation, StringFormat=dd/MM/yyyy}" Width="90" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+
+        <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" />
+
+        <!-- ===== Fiche du client selectionne ===== -->
+        <Border Grid.Column="2" BorderBrush="#DDDDDD" BorderThickness="1" Padding="10">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="Fiche client" FontSize="16" FontWeight="Bold" />
+                <TextBlock DockPanel.Dock="Top" x:Name="TxtFiche" TextWrapping="Wrap" Margin="0,8,0,8"
+                           Text="Sélectionnez un client pour voir sa fiche." />
+                <TextBlock DockPanel.Dock="Top" Text="Historique des réservations" FontWeight="Bold" Margin="0,4,0,4" />
+                <DataGrid x:Name="DgReservations" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Code" Binding="{Binding CodeReservation}" />
+                        <DataGridTextColumn Header="Chambre" Binding="{Binding ChambreNumero}" />
+                        <DataGridTextColumn Header="Arrivée" Binding="{Binding DateArrivee, StringFormat=dd/MM/yyyy}" />
+                        <DataGridTextColumn Header="Départ" Binding="{Binding DateDepart, StringFormat=dd/MM/yyyy}" />
+                        <DataGridTextColumn Header="Statut" Binding="{Binding Statut}" />
+                        <DataGridTextColumn Header="Total" Binding="{Binding PrixTotal, StringFormat=N2}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </Border>
     </Grid>
 </UserControl>

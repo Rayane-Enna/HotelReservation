@@ -1,0 +1,56 @@
+@model HotelReservation.Web.Models.ProfilViewModel
+@{
+    ViewData["Title"] = "Mon profil";
+}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <h2 class="mb-4">Mon profil</h2>
+
+        <form asp-action="Profil" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label class="form-label">E-mail</label>
+                <input class="form-control" value="@Model.Email" disabled />
+                <div class="form-text">L'adresse e-mail ne peut pas être modifiée.</div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-6 mb-3">
+                    <label asp-for="Nom" class="form-label"></label>
+                    <input asp-for="Nom" class="form-control" />
+                    <span asp-validation-for="Nom" class="text-danger"></span>
+                </div>
+                <div class="col-sm-6 mb-3">
+                    <label asp-for="Prenom" class="form-label"></label>
+                    <input asp-for="Prenom" class="form-control" />
+                    <span asp-validation-for="Prenom" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Telephone" class="form-label"></label>
+                <input asp-for="Telephone" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Adresse" class="form-label"></label>
+                <input asp-for="Adresse" class="form-control" />
+            </div>
+
+            <div class="row">
+                <div class="col-sm-6 mb-3">
+                    <label asp-for="Ville" class="form-label"></label>
+                    <input asp-for="Ville" class="form-control" />
+                </div>
+                <div class="col-sm-6 mb-3">
+                    <label asp-for="Pays" class="form-label"></label>
+                    <input asp-for="Pays" class="form-control" />
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <a class="btn btn-outline-secondary ms-2" asp-action="MotDePasse">Changer mon mot de passe</a>
+        </form>
+    </div>
+</div>

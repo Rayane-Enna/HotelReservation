@@ -5,6 +5,7 @@ using HotelReservation.Data.Repositories;
 
 namespace HotelReservation.Desktop;
 
+// TACHE 1 : premiere fenetre de l'application. Compte de test : admin@hotel.ma / Admin123!
 public partial class LoginWindow : Window
 {
     public LoginWindow()
@@ -12,42 +13,44 @@ public partial class LoginWindow : Window
         InitializeComponent();
     }
 
+    private void Window_Loaded(object sender, RoutedEventArgs e)
+    {
+        TxtEmail.Focus();
+    }
+
     private void BtnConnexion_Click(object sender, RoutedEventArgs e)
     {
+        TxtErreur.Text = "";
+        string email = TxtEmail.Text.Trim();
+        string motDePasse = TxtMotDePasse.Password;
+
+        if (email == "" || motDePasse == "")
+        {
+            TxtErreur.Text = "Saisissez votre e-mail et votre mot de passe.";
+            return;
+        }
+
         try
         {
-            string email = TxtEmail.Text.Trim();
-            Utilisateur u = new UtilisateurRepository().Authentifier(email, TxtMotDePasse.Password);
+            Utilisateur u = new UtilisateurRepository().Authentifier(email, motDePasse);
             if (u == null)
             {
-                Logger.Info("Echec de connexion : " + email);
-                TxtErreur.Text = "E-mail ou mot de passe incorrect";
+                // Message volontairement vague : on ne dit pas si c'est l'e-mail ou le mot de passe.
+                Logger.Info("Échec de connexion back-office : " + email);
+                TxtErreur.Text = "E-mail ou mot de passe incorrect.";
+                TxtMotDePasse.Clear();
                 return;
             }
-            Logger.Info("Connexion : " + u.Email + " (" + u.Role + ")");
-            Ouvrir(u);
+
+            Logger.Info("Connexion back-office : " + u.Email + " (" + u.Role + ")");
+            SessionAdmin.Utilisateur = u;
+            new MainWindow().Show();
+            Close();
         }
         catch (Exception ex)
         {
-            Logger.Erreur("Erreur de connexion", ex);
-            TxtErreur.Text = "Erreur : " + ex.Message;
+            Logger.Erreur("Erreur de connexion back-office", ex);
+            TxtErreur.Text = "Impossible de se connecter à la base : " + ex.Message;
         }
-    }
-
-    // Mode dev provisoire : l'Id 1 est l'admin cree par CreerBase.sql.
-    private void BtnDev_Click(object sender, RoutedEventArgs e)
-    {
-        Ouvrir(new Utilisateur
-        {
-            Id = 1, Nom = "Admin", Prenom = "Dev", Email = "dev@hotel.ma",
-            Role = Constantes.Roles.Admin, Actif = true
-        });
-    }
-
-    private void Ouvrir(Utilisateur u)
-    {
-        SessionAdmin.Utilisateur = u;
-        new MainWindow().Show();
-        Close();
     }
 }
