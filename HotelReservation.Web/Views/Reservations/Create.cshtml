@@ -1,0 +1,44 @@
+@model CreateReservationViewModel
+@{
+    ViewData["Title"] = "Nouvelle réservation";
+}
+
+<h1>Nouvelle réservation</h1>
+
+@if (TempData["Erreur"] != null)
+{
+    <div class="alert alert-danger">@TempData["Erreur"]</div>
+}
+
+<div class="card mb-3">
+    <div class="card-body">
+        <h2 class="h5">Récapitulatif</h2>
+        <p>Chambre <strong>@Model.ChambreNumero</strong> — @Model.TypeNom (capacité : @Model.Capacite)</p>
+        @if (Model.NbNuits > 0)
+        {
+            <p>@Model.NbNuits nuit(s) — prix total estimé : <strong>@Model.PrixTotal.ToString("0.00") DH</strong></p>
+        }
+    </div>
+</div>
+
+<form asp-action="Create" method="post">
+    <input type="hidden" asp-for="ChambreId" />
+    <div class="mb-3">
+        <label asp-for="Arrivee" class="form-label"></label>
+        <input asp-for="Arrivee" class="form-control" type="date" />
+        <span asp-validation-for="Arrivee" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Depart" class="form-label"></label>
+        <input asp-for="Depart" class="form-control" type="date" />
+        <span asp-validation-for="Depart" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="NbPersonnes" class="form-label"></label>
+        <input asp-for="NbPersonnes" class="form-control" type="number" min="1" max="@Model.Capacite" />
+        <span asp-validation-for="NbPersonnes" class="text-danger"></span>
+    </div>
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <button type="submit" class="btn btn-primary">Confirmer la réservation</button>
+    <a asp-controller="Chambres" asp-action="Index" class="btn btn-secondary">Retour au catalogue</a>
+</form>

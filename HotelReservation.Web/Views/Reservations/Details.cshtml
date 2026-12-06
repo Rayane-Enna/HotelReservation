@@ -1,0 +1,56 @@
+@model HotelReservation.Data.Models.Reservation
+@{
+    ViewData["Title"] = "Détail de la réservation";
+}
+
+<h1>Réservation @Model.CodeReservation</h1>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+@if (TempData["Erreur"] != null)
+{
+    <div class="alert alert-danger">@TempData["Erreur"]</div>
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <table class="table">
+            <tr><th>Statut</th><td>@Model.Statut</td></tr>
+            <tr><th>Chambre</th><td>@Model.ChambreNumero (@Model.TypeNom)</td></tr>
+            <tr><th>Arrivée</th><td>@Model.DateArrivee.ToString("dd/MM/yyyy")</td></tr>
+            <tr><th>Départ</th><td>@Model.DateDepart.ToString("dd/MM/yyyy")</td></tr>
+            <tr><th>Nuits</th><td>@Model.NbNuits</td></tr>
+            <tr><th>Personnes</th><td>@Model.NbPersonnes</td></tr>
+            <tr><th>Prix total</th><td>@Model.PrixTotal.ToString("0.00") DH</td></tr>
+            <tr><th>Payé</th><td>@Model.TotalPaye.ToString("0.00") DH</td></tr>
+            <tr><th>Reste à payer</th><td>@Model.ResteAPayer.ToString("0.00") DH</td></tr>
+        </table>
+
+        <a class="btn btn-primary" asp-action="Bon" asp-route-id="@Model.Id">Télécharger le bon (PDF)</a>
+
+        @if ((bool)ViewBag.PeutAnnuler)
+        {
+            if ((bool)ViewBag.AnnulationAutorisee)
+            {
+                <form asp-action="Annuler" method="post" class="d-inline">
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <button type="submit" class="btn btn-danger"
+                            onclick="return confirm('Voulez-vous vraiment annuler cette réservation ?');">Annuler</button>
+                </form>
+            }
+            else
+            {
+                <p class="text-muted mt-2">Annulation impossible à moins de 24 h de l'arrivée.</p>
+            }
+        }
+    </div>
+    <div class="col-md-4 text-center">
+        <p>QR code</p>
+        <img src="@ViewBag.QrCode" alt="QR code de @Model.CodeReservation" style="width:180px" />
+        <p class="mt-2"><small>@Model.CodeReservation</small></p>
+    </div>
+</div>
+
+<a asp-action="MesReservations" class="btn btn-link">Retour à mes réservations</a>

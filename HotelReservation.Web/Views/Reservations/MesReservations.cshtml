@@ -1,0 +1,68 @@
+@model MesReservationsViewModel
+@{
+    ViewData["Title"] = "Mes réservations";
+    var resultat = Model.Resultat;
+}
+
+<h1>Mes réservations</h1>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <select name="statut" class="form-select">
+            <option value="">Tous les statuts</option>
+            @foreach (var s in new[] { "EnAttente", "Confirmee", "Terminee", "Annulee" })
+            {
+                if (s == Model.Statut)
+                {
+                    <option value="@s" selected>@s</option>
+                }
+                else
+                {
+                    <option value="@s">@s</option>
+                }
+            }
+        </select>
+    </div>
+    <div class="col-auto"><button class="btn btn-primary" type="submit">Filtrer</button></div>
+</form>
+
+@if (resultat.Items.Count == 0)
+{
+    <p>Aucune réservation pour le moment.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Code</th><th>Chambre</th><th>Arrivée</th><th>Départ</th><th>Statut</th><th>Prix total</th><th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in resultat.Items)
+            {
+                <tr>
+                    <td>@r.CodeReservation</td>
+                    <td>@r.ChambreNumero (@r.TypeNom)</td>
+                    <td>@r.DateArrivee.ToString("dd/MM/yyyy")</td>
+                    <td>@r.DateDepart.ToString("dd/MM/yyyy")</td>
+                    <td>@r.Statut</td>
+                    <td>@r.PrixTotal.ToString("0.00") DH</td>
+                    <td><a asp-action="Details" asp-route-id="@r.Id">Détails</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <nav>
+        @if (resultat.Page > 1)
+        {
+            <a class="btn btn-sm btn-outline-primary" asp-action="MesReservations" asp-route-page="@(resultat.Page - 1)" asp-route-statut="@Model.Statut">Précédent</a>
+        }
+        <span class="mx-2">Page @resultat.Page / @Math.Max(1, resultat.NbPages)</span>
+        @if (resultat.Page < resultat.NbPages)
+        {
+            <a class="btn btn-sm btn-outline-primary" asp-action="MesReservations" asp-route-page="@(resultat.Page + 1)" asp-route-statut="@Model.Statut">Suivant</a>
+        }
+    </nav>
+}
