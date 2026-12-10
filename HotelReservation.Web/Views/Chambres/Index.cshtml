@@ -1,0 +1,201 @@
+@model ChambresIndexViewModel
+@{
+    ViewData["Title"] = "Catalogue des chambres";
+    var resultat = Model.Resultat;
+    string aujourdhui = DateTime.Today.ToString("yyyy-MM-dd");
+}
+
+<h1 class="mb-3">Nos chambres</h1>
+
+@if (TempData["Erreur"] != null)
+{
+    <div class="alert alert-danger">@TempData["Erreur"]</div>
+}
+
+<!-- Formulaire de recherche de disponibilite (parametres GET dans l'URL) -->
+<form method="get" asp-controller="Chambres" asp-action="Index" class="card card-body bg-light mb-4">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-2">
+            <label class="form-label mb-1">Arrivée</label>
+            <input type="date" name="arrivee" value="@Model.Arrivee" min="@aujourdhui" class="form-control" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label mb-1">Départ</label>
+            <input type="date" name="depart" value="@Model.Depart" min="@aujourdhui" class="form-control" />
+        </div>
+        <div class="col-md-1">
+            <label class="form-label mb-1">Pers.</label>
+            <input type="number" name="nbPersonnes" value="@Model.NbPersonnes" min="1" max="20" class="form-control" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label mb-1">Type</label>
+            <select name="typeId" class="form-select">
+                <option value="">Tous les types</option>
+                @foreach (var t in Model.Types)
+                {
+                    if (Model.TypeId == t.Id)
+                    {
+                        <option value="@t.Id" selected>@t.Nom</option>
+                    }
+                    else
+                    {
+                        <option value="@t.Id">@t.Nom</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label mb-1">Prix max / nuit (DH)</label>
+            <input type="number" name="prixMax" value="@(Model.PrixMax?.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))"
+                   min="0" step="10" class="form-control" placeholder="Illimité" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label mb-1">Trier par</label>
+            <select name="tri" class="form-select">
+                @if (Model.Tri == "prix_asc") { <option value="prix_asc" selected>Prix croissant</option> } else { <option value="prix_asc">Prix croissant</option> }
+                @if (Model.Tri == "prix_desc") { <option value="prix_desc" selected>Prix décroissant</option> } else { <option value="prix_desc">Prix décroissant</option> }
+                @if (Model.Tri == "capacite_desc") { <option value="capacite_desc" selected>Capacité décroissante</option> } else { <option value="capacite_desc">Capacité décroissante</option> }
+                @if (Model.Tri == "capacite_asc") { <option value="capacite_asc" selected>Capacité croissante</option> } else { <option value="capacite_asc">Capacité croissante</option> }
+            </select>
+        </div>
+        <div class="col-md-1 d-grid">
+            <button type="submit" class="btn btn-primary">Chercher</button>
+        </div>
+    </div>
+    <div class="mt-2 d-flex justify-content-between align-items-center">
+        <small class="text-muted">
+            @if (Model.RechercheParDates)
+            {
+                <span>Chambres libres du <strong>@Model.Arrivee</strong> au <strong>@Model.Depart</strong> (@Model.NbNuits nuit(s)) pour @Model.NbPersonnes personne(s) — @resultat.Total résultat(s).</span>
+            }
+            else
+            {
+                <span>@resultat.Total chambre(s) trouvée(s). Renseignez vos dates pour vérifier les disponibilités et le prix total du séjour.</span>
+            }
+        </small>
+        <a asp-action="Index" class="btn btn-link btn-sm p-0">Réinitialiser</a>
+    </div>
+</form>
+
+@if (!string.IsNullOrWhiteSpace(Model.MessageErreur))
+{
+    <div class="alert alert-danger">@Model.MessageErreur</div>
+}
+else if (resultat.Items.Count == 0)
+{
+    <div class="alert alert-info">
+        @(Model.RechercheParDates
+            ? "Aucune chambre disponible pour ces dates."
+            : "Aucune chambre ne correspond à vos critères.")
+    </div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        @foreach (var item in resultat.Items)
+        {
+            var c = item.Chambre;
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    @if (!string.IsNullOrEmpty(item.ImageUrl))
+                    {
+                        <img src="@item.ImageUrl" class="card-img-top" alt="Chambre @c.Numero"
+                             style="height: 200px; object-fit: cover;" />
+                    }
+                    else
+                    {
+                        <div class="bg-secondary-subtle text-secondary d-flex align-items-center justify-content-center"
+                             style="height: 200px;">
+                            <div class="text-center">
+                                <div class="fs-4 fw-semibold">@c.TypeNom</div>
+                                <small>Chambre @c.Numero</small>
+                            </div>
+                        </div>
+                    }
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-start mb-1">
+                            <h5 class="card-title mb-0">Chambre @c.Numero</h5>
+                            <span class="badge bg-dark">@c.TypeNom</span>
+                        </div>
+                        <p class="text-muted small mb-3">
+                            Capacité : @c.Capacite personne(s) · Étage @c.Etage
+                        </p>
+
+                        <div class="mt-auto">
+                            @if (Model.RechercheParDates && item.PrixSejour.HasValue)
+                            {
+                                <div class="mb-2">
+                                    <span class="fs-5 fw-bold text-primary">@item.PrixSejour.Value.ToString("N2") DH</span>
+                                    <small class="text-muted">pour @item.NbNuits nuit(s)</small>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="mb-2">
+                                    <small class="text-muted">À partir de </small>
+                                    <span class="fs-5 fw-bold text-primary">@c.PrixBase.ToString("N2") DH</span>
+                                    <small class="text-muted">/ nuit</small>
+                                </div>
+                            }
+
+                            <div class="d-flex gap-2">
+                                <a class="btn btn-outline-primary btn-sm flex-fill"
+                                   asp-controller="Chambres" asp-action="Details"
+                                   asp-route-id="@c.Id"
+                                   asp-route-arrivee="@Model.Arrivee"
+                                   asp-route-depart="@Model.Depart"
+                                   asp-route-nbPersonnes="@Model.NbPersonnes">
+                                    Voir détails
+                                </a>
+                                <a class="btn btn-primary btn-sm flex-fill"
+                                   asp-controller="Reservations" asp-action="Create"
+                                   asp-route-chambreId="@c.Id"
+                                   asp-route-arrivee="@Model.Arrivee"
+                                   asp-route-depart="@Model.Depart"
+                                   asp-route-nbPersonnes="@Model.NbPersonnes">
+                                    Réserver
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Pagination (6 par page) conservant tous les parametres -->
+    @if (resultat.NbPages > 1)
+    {
+        <nav class="mt-4 d-flex justify-content-center align-items-center gap-2">
+            @if (resultat.Page > 1)
+            {
+                <a class="btn btn-outline-primary btn-sm"
+                   asp-action="Index"
+                   asp-route-arrivee="@Model.Arrivee"
+                   asp-route-depart="@Model.Depart"
+                   asp-route-nbPersonnes="@Model.NbPersonnes"
+                   asp-route-typeId="@Model.TypeId"
+                   asp-route-prixMax="@Model.PrixMax"
+                   asp-route-tri="@Model.Tri"
+                   asp-route-page="@(resultat.Page - 1)">
+                    ◀ Précédent
+                </a>
+            }
+            <span class="mx-2">Page @resultat.Page / @resultat.NbPages</span>
+            @if (resultat.Page < resultat.NbPages)
+            {
+                <a class="btn btn-outline-primary btn-sm"
+                   asp-action="Index"
+                   asp-route-arrivee="@Model.Arrivee"
+                   asp-route-depart="@Model.Depart"
+                   asp-route-nbPersonnes="@Model.NbPersonnes"
+                   asp-route-typeId="@Model.TypeId"
+                   asp-route-prixMax="@Model.PrixMax"
+                   asp-route-tri="@Model.Tri"
+                   asp-route-page="@(resultat.Page + 1)">
+                    Suivant ▶
+                </a>
+            }
+        </nav>
+    }
+}
