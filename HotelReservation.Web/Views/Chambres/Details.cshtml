@@ -1,0 +1,139 @@
+@model ChambreDetailsViewModel
+@{
+    var c = Model.Chambre;
+    var t = Model.TypeChambre;
+    var images = t.Images ?? new List<ImageChambre>();
+    ViewData["Title"] = "Chambre " + c.Numero + " - " + t.Nom;
+}
+
+<div class="mb-3">
+    <a asp-action="Index"
+       asp-route-arrivee="@Model.Arrivee"
+       asp-route-depart="@Model.Depart"
+       asp-route-nbPersonnes="@Model.NbPersonnes"
+       class="text-decoration-none">← Retour au catalogue</a>
+</div>
+
+<div class="row g-4">
+    <!-- Galerie photos du type -->
+    <div class="col-lg-7">
+        @if (images.Count > 0)
+        {
+            <div class="card shadow-sm mb-3">
+                <img id="imgPrincipale" src="/images/chambres/@images[0].Chemin"
+                     alt="Chambre @c.Numero" class="card-img-top"
+                     style="height: 380px; object-fit: cover;" />
+            </div>
+
+            @if (images.Count > 1)
+            {
+                <div class="d-flex flex-wrap gap-2">
+                    @foreach (var img in images)
+                    {
+                        <img src="/images/chambres/@img.Chemin"
+                             alt="@t.Nom"
+                             class="rounded border"
+                             style="width: 110px; height: 75px; object-fit: cover; cursor: pointer;"
+                             onclick="document.getElementById('imgPrincipale').src = this.src;" />
+                    }
+                </div>
+            }
+        }
+        else
+        {
+            <div class="bg-secondary-subtle text-secondary rounded d-flex align-items-center justify-content-center"
+                 style="height: 360px;">
+                <div class="text-center">
+                    <div class="fs-3 fw-semibold">@t.Nom</div>
+                    <div>Aucune photo disponible pour le moment</div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Informations et reservation -->
+    <div class="col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h2 class="mb-0">Chambre @c.Numero</h2>
+                    <span class="badge bg-dark fs-6">@t.Nom</span>
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(t.Description))
+                {
+                    <p class="text-muted mt-2">@t.Description</p>
+                }
+
+                <ul class="list-group list-group-flush my-3">
+                    <li class="list-group-item d-flex justify-content-between px-0">
+                        <span>Capacité maximale</span>
+                        <strong>@t.Capacite personne(s)</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between px-0">
+                        <span>Étage</span>
+                        <strong>@c.Etage</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between px-0">
+                        <span>Prix de base</span>
+                        <strong>@t.PrixBase.ToString("N2") DH / nuit</strong>
+                    </li>
+                </ul>
+
+                @if (Model.PrixSejour.HasValue && Model.NbNuits > 0)
+                {
+                    <div class="alert alert-primary">
+                        <div>Séjour du <strong>@Model.Arrivee</strong> au <strong>@Model.Depart</strong> (@Model.NbNuits nuit(s))</div>
+                        <div class="fs-5 fw-bold mt-1">Prix total : @Model.PrixSejour.Value.ToString("N2") DH</div>
+                    </div>
+                }
+
+                <div class="d-grid mt-3">
+                    <a class="btn btn-primary btn-lg"
+                       asp-controller="Reservations" asp-action="Create"
+                       asp-route-chambreId="@c.Id"
+                       asp-route-arrivee="@Model.Arrivee"
+                       asp-route-depart="@Model.Depart"
+                       asp-route-nbPersonnes="@Model.NbPersonnes">
+                        Réserver cette chambre
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tarifs saisonniers a venir -->
+        <div class="card shadow-sm mt-3">
+            <div class="card-header fw-semibold">Tarifs saisonniers à venir</div>
+            <div class="card-body p-0">
+                @if (Model.TarifsAVenir.Count == 0)
+                {
+                    <p class="text-muted p-3 mb-0">Aucun tarif saisonnier particulier à venir (tarif de base appliqué).</p>
+                }
+                else
+                {
+                    <table class="table table-sm mb-0">
+                        <thead>
+                            <tr>
+                                <th>Saison</th>
+                                <th>Du</th>
+                                <th>Au</th>
+                                <th class="text-end">Prix / nuit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var tarif in Model.TarifsAVenir)
+                            {
+                                <tr>
+                                    <td>@(string.IsNullOrWhiteSpace(tarif.Libelle) ? "Tarif saisonnier" : tarif.Libelle)</td>
+                                    <td>@tarif.DateDebut.ToString("dd/MM/yyyy")</td>
+                                    <td>@tarif.DateFin.ToString("dd/MM/yyyy")</td>
+                                    <td class="text-end fw-semibold">@tarif.PrixNuit.ToString("N2") DH</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
+    </div>
+</div>

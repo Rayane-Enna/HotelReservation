@@ -1,6 +1,31 @@
 @{
     ViewData["Title"] = "Accueil";
+    string aujourdhui = DateTime.Today.ToString("yyyy-MM-dd");
+    string demain = DateTime.Today.AddDays(1).ToString("yyyy-MM-dd");
+    string apresDemain = DateTime.Today.AddDays(3).ToString("yyyy-MM-dd");
 }
-<h1>Bienvenue a l'hotel</h1>
-<p>Consultez nos chambres et reservez en ligne.</p>
-<a class="btn btn-primary" asp-controller="Chambres" asp-action="Index">Voir les chambres</a>
+
+<div class="p-4 p-md-5 mb-4 bg-light rounded-3 border">
+    <h1 class="display-6 fw-bold">Bienvenue à l'hôtel</h1>
+    <p class="lead mb-4">Consultez nos chambres, vérifiez les disponibilités et réservez votre séjour en ligne.</p>
+
+    <!-- Tache 2 : formulaire de recherche rapide envoyant vers /Chambres -->
+    <form method="get" asp-controller="Chambres" asp-action="Index" class="row g-2 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label fw-semibold">Date d'arrivée</label>
+            <input type="date" name="arrivee" value="@demain" min="@aujourdhui" class="form-control" required />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label fw-semibold">Date de départ</label>
+            <input type="date" name="depart" value="@apresDemain" min="@aujourdhui" class="form-control" required />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label fw-semibold">Personnes</label>
+            <input type="number" name="nbPersonnes" value="2" min="1" max="20" class="form-control" required />
+        </div>
+        <div class="col-md-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary flex-fill">Rechercher une chambre</button>
+            <a class="btn btn-outline-secondary" asp-controller="Chambres" asp-action="Index">Tout voir</a>
+        </div>
+    </form>
+</div>
