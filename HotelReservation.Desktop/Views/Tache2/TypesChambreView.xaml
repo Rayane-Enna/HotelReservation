@@ -1,7 +1,128 @@
 <UserControl x:Class="HotelReservation.Desktop.Views.Tache2.TypesChambreView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Grid>
-        <TextBlock Text="Types de chambre : Tache 2 (a faire)" FontSize="20" Margin="20" />
+    <Grid Margin="5">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="3*" />
+            <ColumnDefinition Width="6" />
+            <ColumnDefinition Width="2*" MinWidth="320" />
+        </Grid.ColumnDefinitions>
+
+        <!-- ===== Liste paginee des types de chambres ===== -->
+        <DockPanel Grid.Column="0">
+            <TextBlock DockPanel.Dock="Top" Text="Gestion des types de chambres"
+                       FontSize="20" FontWeight="Bold" Margin="0,0,0,10" />
+
+            <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                <TextBox x:Name="TxtRecherche" Width="210" Margin="0,0,6,4" Padding="3"
+                         KeyDown="TxtRecherche_KeyDown" ToolTip="Rechercher par nom" />
+                <Button Content="Rechercher" Padding="10,3" Margin="0,0,16,4" Click="BtnRechercher_Click" />
+                <Button Content="Nouveau type" Padding="10,3" Margin="0,0,6,4" Click="BtnNouveau_Click" />
+                <Button x:Name="BtnSupprimer" Content="Supprimer" Padding="10,3" Margin="0,0,6,4"
+                        Click="BtnSupprimer_Click" />
+            </WrapPanel>
+
+            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+                <Button x:Name="BtnPrecedent" Content="◀ Précédent" Padding="10,3" Click="BtnPrecedent_Click" />
+                <TextBlock x:Name="TxtPage" Margin="15,0" VerticalAlignment="Center" Text="Page 1 / 1" />
+                <Button x:Name="BtnSuivant" Content="Suivant ▶" Padding="10,3" Click="BtnSuivant_Click" />
+            </StackPanel>
+
+            <DataGrid x:Name="DgTypes" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+                      CanUserAddRows="False" Sorting="DgTypes_Sorting"
+                      SelectionChanged="DgTypes_SelectionChanged">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Nom" Binding="{Binding Nom}" SortMemberPath="Nom" Width="*" />
+                    <DataGridTextColumn Header="Capacité" Binding="{Binding Capacite}" SortMemberPath="Capacite" Width="85" />
+                    <DataGridTextColumn Header="Prix de base (DH)" Binding="{Binding PrixBase, StringFormat=N2}"
+                                        SortMemberPath="PrixBase" Width="130" />
+                    <DataGridTextColumn Header="Description" Binding="{Binding Description}" CanUserSort="False" Width="2*" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+
+        <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" />
+
+        <!-- ===== Formulaire + Galerie d'images ===== -->
+        <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="6,0,4,0">
+                <Border BorderBrush="#DDDDDD" BorderThickness="1" Padding="10" Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock x:Name="TxtTitreForm" Text="Nouveau type de chambre"
+                                   FontSize="15" FontWeight="Bold" Margin="0,0,0,8" />
+
+                        <TextBlock Text="Nom *" Margin="0,4,0,2" />
+                        <TextBox x:Name="TxtNom" Padding="4" MaxLength="100" />
+
+                        <TextBlock Text="Description" Margin="0,8,0,2" />
+                        <TextBox x:Name="TxtDescription" Padding="4" Height="60" TextWrapping="Wrap"
+                                 AcceptsReturn="True" VerticalScrollBarVisibility="Auto" MaxLength="500" />
+
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="10" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Capacité (pers.) *" Margin="0,0,0,2" />
+                                <TextBox x:Name="TxtCapacite" Padding="4" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Prix de base (DH) *" Margin="0,0,0,2" />
+                                <TextBox x:Name="TxtPrixBase" Padding="4" />
+                            </StackPanel>
+                        </Grid>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                            <Button Content="Enregistrer" Padding="14,5" Margin="0,0,8,0" Click="BtnEnregistrer_Click" />
+                            <Button Content="Réinitialiser" Padding="10,5" Click="BtnNouveau_Click" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- ===== Images du type selectionne ===== -->
+                <Border BorderBrush="#DDDDDD" BorderThickness="1" Padding="10">
+                    <StackPanel>
+                        <TextBlock Text="Images du type sélectionné" FontSize="15" FontWeight="Bold" Margin="0,0,0,6" />
+                        <TextBlock x:Name="TxtInfoImages" Foreground="#666666" FontSize="12" Margin="0,0,0,8"
+                                   Text="Sélectionnez un type existant pour gérer ses photos." TextWrapping="Wrap" />
+
+                        <WrapPanel Margin="0,0,0,8">
+                            <Button x:Name="BtnAjouterImage" Content="Ajouter une image" Padding="10,4"
+                                    Margin="0,0,6,4" Click="BtnAjouterImage_Click" />
+                            <Button x:Name="BtnDefinirPrincipale" Content="Définir comme principale" Padding="10,4"
+                                    Margin="0,0,6,4" Click="BtnDefinirPrincipale_Click" />
+                            <Button x:Name="BtnSupprimerImage" Content="Supprimer l'image" Padding="10,4"
+                                    Margin="0,0,6,4" Click="BtnSupprimerImage_Click" />
+                        </WrapPanel>
+
+                        <ListBox x:Name="LstImages" MinHeight="140" MaxHeight="260"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                 SelectionChanged="LstImages_SelectionChanged">
+                            <ListBox.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel IsItemsHost="True" />
+                                </ItemsPanelTemplate>
+                            </ListBox.ItemsPanel>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="{Binding CouleurBordure}" BorderThickness="2"
+                                            CornerRadius="3" Padding="4" Margin="4" Width="115" Background="White">
+                                        <StackPanel>
+                                            <Image Source="{Binding Apercu}" Width="103" Height="72" Stretch="UniformToFill" />
+                                            <TextBlock Text="{Binding Etiquette}" FontSize="11" FontWeight="SemiBold"
+                                                       Foreground="{Binding CouleurEtiquette}"
+                                                       HorizontalAlignment="Center" Margin="0,4,0,0"
+                                                       TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
     </Grid>
 </UserControl>
