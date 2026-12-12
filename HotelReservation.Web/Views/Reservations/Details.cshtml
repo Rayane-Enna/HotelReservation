@@ -5,10 +5,6 @@
 
 <h1>Réservation @Model.CodeReservation</h1>
 
-@if (TempData["Message"] != null)
-{
-    <div class="alert alert-success">@TempData["Message"]</div>
-}
 @if (TempData["Erreur"] != null)
 {
     <div class="alert alert-danger">@TempData["Erreur"]</div>
