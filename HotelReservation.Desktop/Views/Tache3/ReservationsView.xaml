@@ -53,6 +53,7 @@
 
         <StackPanel Grid.Row="3" Orientation="Horizontal">
             <Button x:Name="BtnConfirmer" Content="Confirmer" Width="100" Margin="0,0,8,0" Click="BtnConfirmer_Click" />
+            <Button x:Name="BtnAjouterPaiement" Content="Ajouter un paiement" Width="140" Margin="0,0,8,0" Click="BtnAjouterPaiement_Click" />
             <Button x:Name="BtnTerminer" Content="Terminer" Width="100" Margin="0,0,8,0" Click="BtnTerminer_Click" />
             <Button x:Name="BtnAnnuler" Content="Annuler" Width="100" Margin="0,0,8,0" Click="BtnAnnuler_Click" />
             <Button x:Name="BtnBonPdf" Content="Bon PDF" Width="100" Margin="0,0,8,0" Click="BtnBonPdf_Click" />

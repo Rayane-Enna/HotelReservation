@@ -13,6 +13,7 @@ namespace HotelReservation.Desktop.Views.Tache3;
 public partial class ReservationsView : UserControl
 {
     private readonly ReservationRepository _reservations = new ReservationRepository();
+    private readonly PaiementRepository _paiements = new PaiementRepository();
     private readonly ClientRepository _clients = new ClientRepository();
     private readonly EmailService _email = new EmailService();
     private int _page = 1;
@@ -61,6 +62,9 @@ public partial class ReservationsView : UserControl
         BtnAnnuler.IsEnabled = attente || confirme;
         BtnBonPdf.IsEnabled = existe;
         BtnEmail.IsEnabled = existe;
+        BtnAjouterPaiement.IsEnabled = existe &&
+            r.Statut != Constantes.StatutReservation.Annulee &&
+            r.Statut != Constantes.StatutReservation.Terminee;
     }
 
     private void GrdReservations_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -104,6 +108,37 @@ public partial class ReservationsView : UserControl
             TxtMessage.Text = "Réservation enregistrée : " + fenetre.CodeReservation;
             Charger();
         }
+    }
+
+    private async void BtnAjouterPaiement_Click(object sender, RoutedEventArgs e)
+    {
+        var r = Selection;
+        if (r == null) return;
+
+        var fenetre = new AjouterPaiementWindow { Owner = Window.GetWindow(this) };
+        if (fenetre.ShowDialog() != true) return;
+
+        try
+        {
+            bool etaitEnAttente = r.Statut == Constantes.StatutReservation.EnAttente;
+            _paiements.Ajouter(new Paiement
+            {
+                ReservationId = r.Id,
+                Montant = fenetre.Montant,
+                Mode = fenetre.Mode,
+                Statut = Constantes.StatutPaiement.Valide
+            });
+            TxtMessage.Text = "Paiement ajouté.";
+            Charger();
+
+            if (etaitEnAttente)
+            {
+                var courant = _reservations.GetById(r.Id);
+                await EnvoyerEmailAsync(courant, "Réservation confirmée",
+                    "Votre réservation est confirmée.", true);
+            }
+        }
+        catch (Exception ex) { AfficherErreur(ex); }
     }
 
     private void BtnConfirmer_Click(object sender, RoutedEventArgs e)
